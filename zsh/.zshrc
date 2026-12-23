@@ -3,9 +3,30 @@
 # lives in ~/.zshrc.local, which is sourced at the very end.
 # ==============================================================================
 
+# --- Environment / PATH (kept first: VS Code reads these, see guard below) ------
+export EDITOR="code -w"
+export DOTFILES_PATH="$HOME/.repos/dotfiles"
+export TMUXIFIER_LAYOUT_PATH="$HOME/.config/tmux/plugins/tmuxifier/layouts"
+export BAT_THEME='TwoDark'
+export FZF_DEFAULT_COMMAND="rg --files --no-ignore-vcs --hidden -g '!.git/' -g '!node_modules/' -g '!tmp/' -g '!vendor/'"
+export BUN_INSTALL="$HOME/.bun"
+
+export PATH="$BUN_INSTALL/bin:$PATH"
+export PATH="$HOME/.config/tmux/plugins/tmuxifier/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="/usr/local/bin:/usr/local/sbin:$PATH" # prioritize homebrew bins
+
+# VS Code launches a login shell at startup only to read PATH/env vars. Skip the
+# prompt, plugins and completions in that case so it doesn't block for seconds.
+if [[ -n "$VSCODE_RESOLVING_ENVIRONMENT" ]]; then
+  [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+  return
+fi
+
 # --- Oh My Zsh core -----------------------------------------------------------
 export ZSH=$HOME/.oh-my-zsh
 ZSH_THEME="powerlevel10k/powerlevel10k"
+zstyle ':omz:update' mode reminder
 plugins=(git common-aliases z zsh-autosuggestions zsh-syntax-highlighting alias-tips brew asdf)
 export DISABLE_MAGIC_FUNCTIONS=true
 source $ZSH/oh-my-zsh.sh
@@ -21,19 +42,7 @@ setopt HIST_REDUCE_BLANKS
 setopt HIST_VERIFY
 
 # --- Environment / exports ----------------------------------------------------
-export EDITOR="code -w"
 export DEFAULT_USER=$(whoami)
-export DOTFILES_PATH="$HOME/.repos/dotfiles"
-export TMUXIFIER_LAYOUT_PATH="$HOME/.config/tmux/plugins/tmuxifier/layouts"
-export BAT_THEME='TwoDark'
-export FZF_DEFAULT_COMMAND="rg --files --no-ignore-vcs --hidden -g '!.git/' -g '!node_modules/' -g '!tmp/' -g '!vendor/'"
-export BUN_INSTALL="$HOME/.bun"
-
-# --- PATH ---------------------------------------------------------------------
-export PATH="$BUN_INSTALL/bin:$PATH"
-export PATH="$HOME/.config/tmux/plugins/tmuxifier/bin:$PATH"
-export PATH="$HOME/.local/bin:$PATH"
-export PATH="/usr/local/bin:/usr/local/sbin:$PATH" # prioritize homebrew bins
 
 # --- Shared custom functions --------------------------------------------------
 for file in ~/.zsh_custom/*.zsh; do
@@ -42,7 +51,7 @@ done
 
 # --- Aliases ------------------------------------------------------------------
 ## Core replacements
-alias ls="exa"
+alias ls="eza"
 alias cat="bat"
 
 ## File access
