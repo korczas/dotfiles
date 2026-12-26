@@ -6,13 +6,11 @@
 # --- Environment / PATH (kept first: VS Code reads these, see guard below) ------
 export EDITOR="code -w"
 export DOTFILES_PATH="$HOME/.repos/dotfiles"
-export TMUXIFIER_LAYOUT_PATH="$HOME/.config/tmux/plugins/tmuxifier/layouts"
 export BAT_THEME='TwoDark'
 export FZF_DEFAULT_COMMAND="rg --files --no-ignore-vcs --hidden -g '!.git/' -g '!node_modules/' -g '!tmp/' -g '!vendor/'"
 export BUN_INSTALL="$HOME/.bun"
 
 export PATH="$BUN_INSTALL/bin:$PATH"
-export PATH="$HOME/.config/tmux/plugins/tmuxifier/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="/usr/local/bin:/usr/local/sbin:$PATH" # prioritize homebrew bins
 
@@ -64,8 +62,6 @@ alias tmuxrc="${EDITOR:-code} $DOTFILES_PATH/tmux/tmux.conf"
 ## Tmux
 alias tmux="tmux -u"
 alias tnew="tmux -u new-session -t main"
-alias tflw="tmuxifier load-window"
-alias tfls="tmuxifier load-session"
 
 ## Git
 alias gcof="git checkout \$(git branch -a | fzf | sed \"s:remotes/[^/]*/::\")"
@@ -95,7 +91,6 @@ alias -g C='| cat'
 alias -g G='| grep'
 
 # --- Tool init ----------------------------------------------------------------
-eval "$(tmuxifier init -)"
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun" # bun completions
 

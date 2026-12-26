@@ -20,5 +20,3 @@ ln -vsf ~/.repos/dotfiles/zsh/.zsh_custom ~/.zsh_custom
 # existing one), then symlink it into place. The real file is gitignored.
 cp -n ~/.repos/dotfiles/zsh/.zshrc.local.example ~/.repos/dotfiles/zsh/.zshrc.local
 ln -vsf ~/.repos/dotfiles/zsh/.zshrc.local ~/.zshrc.local
-
-ln -vsf ~/.repos/dotfiles/tmux/layouts ~/.config/tmux/plugins/tmuxifier
