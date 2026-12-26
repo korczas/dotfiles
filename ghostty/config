@@ -1,0 +1,85 @@
+# Ghostty config, matching alacritty/alacritty.yml
+# Docs: https://ghostty.org/docs/config  |  check with: ghostty +validate-config
+
+# --- Font ---------------------------------------------------------------------
+font-family = Hasklug Nerd Font Mono
+font-size = 15
+# Alacritty has no ligatures; delete this line to turn Hasklug's on
+font-feature = -calt, -liga, -dlig
+
+# --- Window -------------------------------------------------------------------
+maximize = true
+window-padding-x = 10
+window-padding-y = 10
+background-opacity = 0.9
+window-save-state = never
+quit-after-last-window-closed = true
+
+# --- Colours ------------------------------------------------------------------
+background = 000000
+foreground = eaeaea
+bold-color = bright
+selection-background = cell-foreground
+selection-foreground = cell-background
+
+palette = 0=#000000
+palette = 1=#d54e53
+palette = 2=#b9ca4a
+palette = 3=#e6c547
+palette = 4=#7aa6da
+palette = 5=#c397d8
+palette = 6=#70c0ba
+palette = 7=#eaeaea
+palette = 8=#666666
+palette = 9=#ff3334
+palette = 10=#9ec400
+palette = 11=#e7c547
+palette = 12=#7aa6da
+palette = 13=#b77ee0
+palette = 14=#54ced6
+palette = 15=#ffffff
+
+# --- Cursor -------------------------------------------------------------------
+cursor-style = block
+cursor-style-blink = false
+cursor-color = cell-foreground
+cursor-text = cell-background
+
+# --- Shell --------------------------------------------------------------------
+# no-cursor: keep the block cursor at the prompt
+# ssh-env: use a TERM that remote servers know about
+shell-integration-features = no-cursor,ssh-env
+
+# --- Scrolling, selection, input ----------------------------------------------
+scrollback-limit-lines = 10000
+mouse-scroll-multiplier = discrete:3
+copy-on-select = none
+# Option types characters (ą, ę, ł...) instead of acting as Alt
+macos-option-as-alt = false
+
+# --- Keys ---------------------------------------------------------------------
+# The pane keys drive tmux, not Ghostty's own splits, so they only make sense
+# inside tmux. \x00 is the tmux prefix (Ctrl+Space).
+
+# Split right / down (\x22 is a double quote)
+keybind = cmd+d=text:\x00%
+keybind = cmd+shift+d=text:\x00\x22
+# Close the pane; tmux asks y/n first
+keybind = cmd+w=text:\x00x
+# Don't quit by accident (Cmd+Shift+W still closes the window)
+keybind = cmd+q=ignore
+# Select pane left/down/up/right
+keybind = cmd+h=text:\x00h
+keybind = cmd+j=text:\x00j
+keybind = cmd+k=text:\x00k
+keybind = cmd+l=text:\x00l
+# Previous / next tmux window
+keybind = cmd+ctrl+[=text:\x00p
+keybind = cmd+ctrl+]=text:\x00n
+keybind = cmd+alt+arrow_left=text:\x00p
+keybind = cmd+alt+arrow_right=text:\x00n
+
+keybind = shift+page_up=scroll_page_up
+keybind = shift+page_down=scroll_page_down
+keybind = shift+home=scroll_to_top
+keybind = shift+end=scroll_to_bottom

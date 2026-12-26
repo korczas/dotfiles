@@ -21,7 +21,7 @@ brew install \
     zsh
 
 brew install --cask \
-    alacritty \
+    ghostty \
     google-chrome \
     postman \
     qnapi \

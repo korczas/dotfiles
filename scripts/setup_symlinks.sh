@@ -1,9 +1,11 @@
 #!/bin/bash
 
 mkdir -p ~/.config/alacritty
+mkdir -p ~/.config/ghostty
 mkdir -p ~/.config/tmux
 
 ln -vsf ~/.repos/dotfiles/alacritty/alacritty.yml ~/.config/alacritty/alacritty.yml
+ln -vsf ~/.repos/dotfiles/ghostty/config ~/.config/ghostty/config
 ln -vsf ~/.repos/dotfiles/tmux/tmux.conf ~/.config/tmux/tmux.conf
 
 ln -vsf ~/.repos/dotfiles/asdf/.default-npm-packages ~/.default-npm-packages

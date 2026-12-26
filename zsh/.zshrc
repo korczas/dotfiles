@@ -58,6 +58,7 @@ alias dotfiles="cd $DOTFILES_PATH"
 alias zshrc="${EDITOR:-code} $DOTFILES_PATH/zsh/.zshrc"
 alias zshrclocal="${EDITOR:-code} $DOTFILES_PATH/zsh/.zshrc.local"
 alias alacrittyrc="${EDITOR:-code} $DOTFILES_PATH/alacritty/alacritty.yml"
+alias ghosttyrc="${EDITOR:-code} $DOTFILES_PATH/ghostty/config"
 alias tmuxrc="${EDITOR:-code} $DOTFILES_PATH/tmux/tmux.conf"
 
 ## Tmux
