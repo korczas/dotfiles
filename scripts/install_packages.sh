@@ -1,12 +1,10 @@
 #!/bin/bash
 
-brew tap homebrew/cask-fonts
-
 brew install \
     asdf \
     bat \
     diff-so-fancy \
-    exa \
+    eza \
     firefox \
     font-hasklug-nerd-font \
     fzf \
@@ -18,7 +16,7 @@ brew install \
     mas \
     reattach-to-user-namespace \
     ripgrep \
-    tldr \
+    tlrc \
     tmux \
     zsh
 
@@ -37,9 +35,14 @@ asdf plugin add nodejs
 asdf plugin add golang
 asdf plugin add python
 asdf plugin add bun
+asdf plugin add rust
+asdf plugin add postgres
 
-asdf install python 3.8.18
-asdf global python 3.8.18
+for tool in nodejs golang python bun rust; do
+  # python: skip free-threaded builds (3.x.yt), which "asdf latest" can return
+  version=$(asdf list all "$tool" | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+  asdf install "$tool" "$version" && asdf set --home "$tool" "$version"
+done
 
 # mas - cli for mac app store
 mas lucky \
