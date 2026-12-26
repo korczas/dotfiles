@@ -13,6 +13,7 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="/usr/local/bin:/usr/local/sbin:$PATH" # prioritize homebrew bins
+export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH" # here (not only in the omz plugin) so VS Code gets it too
 
 # VS Code launches a login shell at startup only to read PATH/env vars. Skip the
 # prompt, plugins and completions in that case so it doesn't block for seconds.
